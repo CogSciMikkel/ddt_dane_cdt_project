@@ -4,3 +4,5 @@ cupy-cuda12x[ctk]==14.1.1
 click>=8.1,<9
 huggingface_hub
 conllu
+spacy-lookups-data
+build

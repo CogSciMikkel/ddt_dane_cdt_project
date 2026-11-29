@@ -10,16 +10,16 @@ description: >
 
 # Variables can be referenced across the project.yml using ${vars.var_name}
 vars:
-  config: "llm_ner"
+  config: "dacy_edge"
   lang: "da"
-  treebank: "UD_Danish-DDT"
-  corpus: "cdt_ddt"
-  model: "llm_ner"
+  treebank: "dacy_data"
+  corpus: "dacy_data"
+  model: "dacy_edge"
   train_name: "da_ddt-ud-train"
   dev_name: "da_ddt-ud-dev"
   test_name: "da_ddt-ud-test"
-  package_name: "ddt_dane_cdt"
-  package_version: "2.9.0"
+  package_name: "dacy_edge"
+  package_version: "2.10.0"
   gpu: 0 # set to -1 to disable GPU (check verify_gpu command)
 
 # These are the directories that the project needs. The project CLI will make
