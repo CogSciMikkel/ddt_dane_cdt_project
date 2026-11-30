@@ -10,16 +10,16 @@ description: >
 
 # Variables can be referenced across the project.yml using ${vars.var_name}
 vars:
-  config: "llm_ner"
+  config: "dacy_edge"
   lang: "da"
-  treebank: "UD_Danish-DDT"
-  corpus: "cdt_ddt"
-  model: "llm_ner"
+  treebank: "dacy_data"
+  corpus: "dacy_data"
+  model: "dacy_edge"
   train_name: "da_ddt-ud-train"
   dev_name: "da_ddt-ud-dev"
   test_name: "da_ddt-ud-test"
-  package_name: "ddt_dane_cdt"
-  package_version: "2.9.0"
+  package_name: "dacy_edge"
+  package_version: "2.10.0"
   gpu: 0 # set to -1 to disable GPU (check verify_gpu command)
 
 # These are the directories that the project needs. The project CLI will make
@@ -56,6 +56,11 @@ workflows:
 #    - evaluate
 #    - evaluate_llm
 #    - package
+  retrain:
+    - download_dacy_data
+    - train
+    - evaluate
+    - package
 
 commands:
 # check if GPU is available
@@ -232,6 +237,15 @@ commands:
       - "corpus/cdt_ddt/dev.spacy"
       - "corpus/cdt_ddt/test.spacy"
 
+  - name: download_dacy_data
+    help: "Download the spaCy-format splits from Hugging Face"
+    script:
+      - "python scripts/download_dacy_data.py chcaa/dacy-data corpus/dacy_data"
+    outputs:
+      - "corpus/dacy_data/train.spacy"
+      - "corpus/dacy_data/dev.spacy"
+      - "corpus/dacy_data/test.spacy"
+
   - name: train
     help: "Train ${vars.model} on ${vars.corpus} data"
     script:
@@ -301,7 +315,7 @@ commands:
     deps:
       - "training/${vars.model}/model-best"
     outputs_no_cache:
-      - "packages/${vars.lang}_${vars.model}-${vars.package_version}/dist/${vars.lang}_${vars.model}-${vars.package_version}.tar.gz"
+      - "packages/${vars.lang}_${vars.model}-${vars.package_version}/dist/${vars.lang}_${vars.model}-${vars.package_version}-py3-none-any.whl"
 
 # # package with package_name
 #   - name: package
